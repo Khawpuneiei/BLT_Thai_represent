@@ -1,0 +1,26 @@
+{
+  "qwen": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  },
+  "blt": {
+    "repo": "itazap/blt-1b-hf",
+    "revision": "91aa6b8e168046ad91e517d2191e1e974f50cc01"
+  },
+  "bolmo": {
+    "repo": "allenai/Bolmo-1B",
+    "revision": "452690a8cfab1dd1ec27b74f2667632f17a21b46"
+  },
+  "dolma": {
+    "repo": "allenai/dolma2-tokenizer",
+    "revision": "5292e5d6c0f40b67cc765fe41bec991cf4345b5c"
+  },
+  "scb": {
+    "repo": "pythainlp/scb_mt_enth_2020",
+    "revision": "4aa81b965a3e6abf1f97c83987cd18ddef8526b6"
+  },
+  "belebele": {
+    "repo": "facebook/belebele",
+    "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b"
+  }
+}

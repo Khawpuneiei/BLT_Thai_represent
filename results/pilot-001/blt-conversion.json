@@ -1,0 +1,18 @@
+{
+  "source": "/mnt/d/BLT-Thai/cache/huggingface/hub/models--itazap--blt-1b-hf/snapshots/91aa6b8e168046ad91e517d2191e1e974f50cc01/model.safetensors",
+  "identity": {
+    "revision": "91aa6b8e168046ad91e517d2191e1e974f50cc01",
+    "size": 15410875616,
+    "header_sha256": "6898feeb1ed7190f58f5dc0055081d84f4a425d0a066e05509f8625b59261283"
+  },
+  "conversion": "F32 to BF16 round-to-nearest-even",
+  "shards_sha256": {
+    "model-00001-of-00007.safetensors": "a60b56ee227b9484bf9295281409955d6dabbca9d83ec0054e6efcdfde75de16",
+    "model-00002-of-00007.safetensors": "e6e86f19e344166d221a4eb93620f6dd636640278376d764646725f937703bfb",
+    "model-00003-of-00007.safetensors": "44a9a29870be29fa22bf42649d82ddf1d331a7d361a1238f3f92e8c6792b86b7",
+    "model-00004-of-00007.safetensors": "39b3e66f170442b397a28e41f36cc98e98ca4d99242ff45d10dd210881a01966",
+    "model-00005-of-00007.safetensors": "76964d9f4a2d93d4877db3bc4bfce058dbf1af0be2c2af9d971449f3d812e689",
+    "model-00006-of-00007.safetensors": "b59b195f9c0af80357f62217b7a7d95a74ea67e4b166ec738ba181cd8fbc1c10",
+    "model-00007-of-00007.safetensors": "eb0014c5ad2626c0a673761254e0f7b8a9051ba32fc24e673a496fab775c62b4"
+  }
+}

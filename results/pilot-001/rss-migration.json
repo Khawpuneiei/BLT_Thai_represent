@@ -1,0 +1,5 @@
+{
+  "before": "82d9adde84b36015440ab9b12bfdefc7f5ec7661d0913192f0a5d4708fc4c5c2",
+  "after": "6e32cb3f38ff4d2c8d62ed627706c18ab452d38700e0d7b2847448f7f7c071fb",
+  "change": "Convert runtime RSS bytes to MiB. Inference artifacts unchanged."
+}

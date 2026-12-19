@@ -1,8 +1,44 @@
-# BLT-Thai: how does a byte-level model represent Thai?
+# How does a byte-level language model represent Thai?
 
-**Status: planned.** This is the experiment plan. There is no code and there are no results yet.
+**BLT matched Thai sentences to their English translations most often in this pilot.** Its best layer retrieved the correct translation in 85.5% of searches after centering. Qwen3 answered the most Thai reading questions correctly, with 17 out of 30. The two tasks measure different abilities.
 
-This small project runs the released **BLT-1B** (Byte Latent Transformer) on parallel Thai and English sentences, without any further training, and looks at how Thai is represented inside the model. Thai is a useful test case: each Thai character takes 3 bytes in UTF-8, and Thai has no spaces between words.
+Thai letters take three bytes each in UTF-8, and written Thai usually omits spaces between words. We compared how two byte-level models and a token-based model segment Thai, encode meaning and answer questions. We kept all three models frozen.
+
+## Pilot results
+
+We ran E0–E5 using 256 SCB-MT sentence pairs to fit probes and estimate language means, 100 separate validation pairs and 30 matched Belebele questions in each language. All three models passed E0, and we verified 1,161 checkpoint entries.
+
+### Segmentation, encoding cost and reading comprehension
+
+| Model | Mean TH/EN units | Mean TH/EN bits | Thai word-boundary F1 | Thai QA | English QA |
+|---|---:|---:|---:|---:|---:|
+| BLT-1B | 2.557x | 1.594x | 0.018 | 7/30 | 11/30 |
+| Bolmo-1B | 3.520x | 2.018x | 0.045 | 10/30 | 14/30 |
+| Qwen3-1.7B | 2.164x | 1.363x | 0.514 | 17/30 | 24/30 |
+
+For each translation pair, we divided the Thai count by the English count and averaged the ratios. BLT used **2.56 times as many patches** for Thai and assigned Thai sentences **1.59 times as many bits** on average. Bolmo also uses patches. Qwen3 uses tokens.
+
+In Thai text, 93.8% of BLT's internal patch boundaries and 95.1% of Bolmo's fell inside a UTF-8 character, compared with 1.3% of Qwen3's token boundaries. Both byte-level models scored below a matched random byte baseline on word-boundary F1. The reference boundaries come from PyThaiNLP and still await human review.
+
+### Translation retrieval and word-boundary probes
+
+| Model | Best raw retrieval@1 | Best centered retrieval@1 | Best probe balanced accuracy (SGD) | Baseline | Eligible Thai units |
+|---|---:|---:|---:|---:|---:|
+| BLT-1B | 55.5% (L15) | 85.5% (L15) | 79.3% (L19) | 66.8% | 170 |
+| Bolmo-1B | 8.5% (L12) | 38.0% (L12) | 86.1% (L14) | 88.6% | 239 |
+| Qwen3-1.7B | 43.5% (L24) | 66.0% (L1) | 90.1% (L22) | 73.9% | 3,550 |
+
+Retrieval@1 measures how often the closest sentence among 100 candidates was the correct translation, averaged across both directions. Centering subtracts each language's training mean. BLT's score at layer 15 rose by **30 percentage points** after centering. We selected peak layers on validation, so these estimates may be optimistic.
+
+The probes predicted word endings only at eligible character boundaries. The baseline used the last character and unit length. BLT and Qwen3 exceeded their baselines, while Bolmo fell short. The number of eligible units varied substantially across models. All 72 L-BFGS fits converged in a separate check, but BLT's best layer shifted from 19 to 12.
+
+![Layer-by-layer translation retrieval before and after centering, and SGD probe balanced accuracy relative to baseline](results/pilot-001/layers.png)
+
+The [full report](results/pilot-001/PILOT_REPORT.md) includes 95% confidence intervals for the 30-question sample. See the [layer analysis](results/pilot-001/PILOT_ANALYSIS.md), [per-layer scores](results/pilot-001/layers.csv) and [optimizer comparison](results/pilot-001/lbfgs-layers.csv) for the underlying results.
+
+### Reproduce the pilot
+
+Follow the [pilot protocol](docs/PILOT_PLAN.md) and [Windows/WSL setup instructions](docs/REPRODUCE.md). The [Thai annotation guide](annotations/LABEL_GUIDELINES_TH.md) covers the 100 validation sentences awaiting review. A [Thai summary](results/pilot-001/README.md) is available.
 
 ## Questions
 
@@ -33,9 +69,9 @@ The target hardware is one RTX 3060 with 12 GB, loading one model at a time in b
 
 ## Data
 
-- [FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus): parallel Thai and English sentences, for E1 to E4
-- [Belebele](https://huggingface.co/datasets/facebook/belebele): 300 questions with the same IDs in both languages, for E5
-- [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp): silver labels for Thai words and character clusters
+We sampled from the first 30,000 rows of each [SCB-MT](https://huggingface.co/datasets/pythainlp/scb_mt_enth_2020) split for E1–E4. Only two source groups contributed to probe training. [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp) supplied word and character-cluster boundaries. E5 used [Belebele](https://huggingface.co/datasets/facebook/belebele).
+
+The proposed full study would use [FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus) for E1–E4 and 300 matched Belebele questions for E5. E6 remains a follow-up experiment.
 
 ## Experiments
 

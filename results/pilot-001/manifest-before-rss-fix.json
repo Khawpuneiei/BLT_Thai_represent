@@ -1,0 +1,30 @@
+{
+  "fingerprint": "82d9adde84b36015440ab9b12bfdefc7f5ec7661d0913192f0a5d4708fc4c5c2",
+  "code": {
+    "__init__.py": "cf9cf27fef259c0f57dc889bc603cb9847c9c279eb09724fb47ca3aa8e678191",
+    "__main__.py": "1fbf895321580b422ed9c78ebf914983d9486f9ba1cba06319eafb9b07ee3aad",
+    "adapters.py": "a185009e9a825c5962c9bb9d6823dbd5fd983bb1022b5397de48c54e81f40830",
+    "common.py": "4105a4a187551db27f22e70a0209f57a67bffbb6ea165ea8f7a945d323697f55",
+    "data.py": "1266ac06e759ef2d4145bd2c02903311a1e4fa7dd4a9aa1c9fb3cbcd03be6ae1",
+    "metrics.py": "174d43b7d4a5c090c314000d01caa8ddc9e39eb493ca7c2bed653a887f9749db",
+    "report.py": "2fc15f136c7114ee0e6db5a53f994298b95e9928811ba776c793366086c0cb0c"
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.3",
+    "pythainlp": "5.4.1",
+    "scikit-learn": "1.7.2",
+    "xlstm": "2.0.4",
+    "datasets": "4.4.2"
+  },
+  "revisions": {
+    "qwen": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "blt": "91aa6b8e168046ad91e517d2191e1e974f50cc01",
+    "bolmo": "452690a8cfab1dd1ec27b74f2667632f17a21b46",
+    "dolma": "5292e5d6c0f40b67cc765fe41bec991cf4345b5c",
+    "scb": "4aa81b965a3e6abf1f97c83987cd18ddef8526b6",
+    "belebele": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b"
+  },
+  "data_sha256": "cf02749d334fced4877b5346412e7ea760bc9584c1bc4cd0f9a5afe4b1cd75e4",
+  "seed": 42
+}
